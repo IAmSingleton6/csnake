@@ -145,9 +145,9 @@ void renderer_render(const Game *game) {
 
     printf("Score: %d\r\n", game->score);
     if (game->state == GAME_OVER) {
-        printf("Game Over! Press Ctrl+C to exit or space to restart.\r\n");
+        printf("Game Over! Press 'R' to restart or 'Ctrl+C' to exit.\r\n");
     } else {
-        printf("Use WASD to control the snake. Press Ctrl+C to exit.\r\n");
+        printf("Use WASD to control the snake. Press 'R' to restart or Ctrl+C to exit.\r\n");
     }
 
     fflush(stdout);

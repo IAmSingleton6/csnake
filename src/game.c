@@ -34,6 +34,12 @@ void game_init(Game *game) {
 }
 
 void game_process(Game *game, const InputState *input) {
+    if (input->restart_pressed) {
+        logger_info("Restarting game.");
+        game_init(game);
+        return;
+    }
+
     if (game->state == GAME_OVER) {
         return;
     }

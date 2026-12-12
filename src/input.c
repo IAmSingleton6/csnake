@@ -1,7 +1,6 @@
 #include <termios.h>
 #include <unistd.h>
 #include <fcntl.h>
-#include <stdio.h>
 
 #include "input.h"
 
@@ -50,6 +49,10 @@ InputState input_process(void)
 
             case 'd':
                 input.direction = INPUT_DIRECTION_RIGHT;
+                break;
+            
+            case 'r':
+                input.restart_pressed = true;
                 break;
         }
     }
