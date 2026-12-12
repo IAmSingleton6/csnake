@@ -28,7 +28,11 @@ static GameCollisionType get_movement_collision(
 }
 
 void game_init(Game *game) {
-    *game = (Game) { .state = GAME_RUNNING };
+    logger_info("Initializing game.");
+    *game = (Game) { 
+        .state = GAME_RUNNING,
+        .highscore = highscore_load()
+    };
     snake_init(&game->snake);
     food_init(&game->food, &game->snake);
 }
@@ -76,6 +80,7 @@ void game_process(Game *game, const InputState *input) {
     if (grow) {
         logger_info("Snake ate food at position (%d, %d).", game->food.position.x, game->food.position.y);
         game -> score++;
+        game->highscore = highscore_update(game->highscore, game->score);
         food_place_random(&game->food, &game->snake);
     }
 }

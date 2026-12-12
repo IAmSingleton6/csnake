@@ -4,6 +4,7 @@
 #include "snake.h"
 #include "food.h"
 #include "input.h"
+#include "highscore.h"
 
 typedef enum {
     GAME_COLLISION_NONE,
@@ -20,7 +21,9 @@ typedef struct {
     Snake snake;
     Food food;
     GameState state;
+
     int score;
+    int highscore;
 } Game;
 
 void game_init(Game *game);

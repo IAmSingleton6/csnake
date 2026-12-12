@@ -144,6 +144,7 @@ void renderer_render(const Game *game) {
     }
 
     printf("Score: %d\r\n", game->score);
+    printf("High Score: %d\r\n", game->highscore);
     if (game->state == GAME_OVER) {
         printf("Game Over! Press 'R' to restart or 'Ctrl+C' to exit.\r\n");
     } else {
