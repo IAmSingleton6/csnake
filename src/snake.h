@@ -4,7 +4,7 @@
 #include <stdbool.h>
 
 #include "config.h"
-#include "types.h"
+#include "position.h"
 #include "input.h"
 
 typedef struct {
@@ -17,8 +17,14 @@ typedef struct {
     Direction direction;
 } Snake;
 
+typedef struct {
+    Position head_position;
+    Direction direction;
+} SnakeMovement;
+
 void snake_init(Snake *snake);
-void snake_process(Snake *snake, InputDirection inputDirection, bool grow);
+void snake_move(Snake *snake, SnakeMovement movement, bool grow);
+SnakeMovement snake_get_next_movement(const Snake *snake, InputDirection input_direction);
 bool snake_check_collision(const Snake *snake, Position position);
 
 #endif

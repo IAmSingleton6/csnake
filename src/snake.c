@@ -1,5 +1,4 @@
 #include "snake.h"
-#include "config.h"
 
 static bool is_opposite_direction(Direction direction_a, Direction direction_b) {
     return (direction_a == DIRECTION_UP && direction_b == DIRECTION_DOWN) ||
@@ -36,11 +35,31 @@ static Direction input_direction_to_snake_direction(
             return current_direction;
     }
 
-    if (is_opposite_direction(new_direction, current_direction)) {
-        return current_direction;
+    return is_opposite_direction(new_direction, current_direction)
+        ? current_direction
+        : new_direction;
+}
+
+static Position move_position(Position position, Direction direction) {
+    switch (direction) {
+        case DIRECTION_UP:
+            position.y--;
+            break;
+
+        case DIRECTION_DOWN:
+            position.y++;
+            break;
+
+        case DIRECTION_LEFT:
+            position.x--;
+            break;
+
+        case DIRECTION_RIGHT:
+            position.x++;
+            break;
     }
 
-    return new_direction;
+    return position;
 }
 
 void snake_init(Snake *snake) {
@@ -55,32 +74,36 @@ void snake_init(Snake *snake) {
     }
 }
 
-void snake_process(Snake *snake, InputDirection inputDirection, bool grow) {
+SnakeMovement snake_get_next_movement(
+    const Snake *snake,
+    InputDirection input_direction)
+{
+    Direction next_direction = input_direction_to_snake_direction(
+        input_direction,
+        snake->direction
+    );
+
+    Position next_head_position = move_position(
+        snake->segments[0].position,
+        next_direction
+    );
+
+    return (SnakeMovement) {
+        .direction = next_direction,
+        .head_position = next_head_position
+    };
+}
+
+
+void snake_move(Snake *snake, SnakeMovement movement, bool grow) {
     int last_segment = grow ? snake->length : snake->length - 1;
+
     for (int i = last_segment; i > 0; i--) {
         snake->segments[i].position = snake->segments[i - 1].position;
     }
 
-    snake->direction = input_direction_to_snake_direction(inputDirection, snake->direction);
-
-    Position *head_position = &snake->segments[0].position;
-    switch (snake->direction) {
-        case DIRECTION_UP:
-            head_position->y--;
-            break;
-
-        case DIRECTION_DOWN:
-            head_position->y++;
-            break;
-
-        case DIRECTION_LEFT:
-            head_position->x--;
-            break;
-
-        case DIRECTION_RIGHT:
-            head_position->x++;
-            break;
-    }
+    snake->segments[0].position = movement.head_position;
+    snake->direction = movement.direction;
 
     if (grow) {
         snake->length++;

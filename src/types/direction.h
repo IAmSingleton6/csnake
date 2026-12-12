@@ -1,10 +1,5 @@
-#ifndef TYPES_H
-#define TYPES_H
-
-typedef struct {
-    int x;
-    int y;
-} Position;
+#ifndef DIRECTION_H
+#define DIRECTION_H
 
 typedef enum {
     DIRECTION_UP,

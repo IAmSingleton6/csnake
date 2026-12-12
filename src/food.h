@@ -1,7 +1,7 @@
 #ifndef FOOD_H
 #define FOOD_H
 
-#include "types.h"
+#include "position.h"
 #include "snake.h"
 
 typedef struct {

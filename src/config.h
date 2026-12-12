@@ -1,7 +1,7 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-#include "types.h"
+#include "direction.h"
 
 #define GRID_WIDTH  30
 #define GRID_HEIGHT 15
