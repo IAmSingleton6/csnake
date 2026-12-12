@@ -3,6 +3,7 @@
 
 #include "direction.h"
 
+#define TARGET_FPS 6
 #define GRID_WIDTH  30
 #define GRID_HEIGHT 15
 #define INITIAL_SNAKE_LENGTH 3

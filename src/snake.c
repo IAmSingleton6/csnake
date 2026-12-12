@@ -74,6 +74,31 @@ void snake_init(Snake *snake) {
     }
 }
 
+void snake_move(Snake *snake, SnakeMovement movement, bool grow) {
+    int last_segment = grow ? snake->length : snake->length - 1;
+
+    for (int i = last_segment; i > 0; i--) {
+        snake->segments[i].position = snake->segments[i - 1].position;
+    }
+
+    snake->segments[0].position = movement.head_position;
+    snake->direction = movement.direction;
+
+    if (grow) {
+        snake->length++;
+    }
+}
+
+int snake_get_segment_index(const Snake *snake, Position position) {
+    for (int i = 0; i < snake->length; i++) {
+        if (position_equal(snake->segments[i].position, position)) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
 SnakeMovement snake_get_next_movement(
     const Snake *snake,
     InputDirection input_direction)
@@ -92,22 +117,6 @@ SnakeMovement snake_get_next_movement(
         .direction = next_direction,
         .head_position = next_head_position
     };
-}
-
-
-void snake_move(Snake *snake, SnakeMovement movement, bool grow) {
-    int last_segment = grow ? snake->length : snake->length - 1;
-
-    for (int i = last_segment; i > 0; i--) {
-        snake->segments[i].position = snake->segments[i - 1].position;
-    }
-
-    snake->segments[0].position = movement.head_position;
-    snake->direction = movement.direction;
-
-    if (grow) {
-        snake->length++;
-    }
 }
 
 bool snake_occupies_position(const Snake *snake, Position position) {

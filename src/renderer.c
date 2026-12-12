@@ -1,27 +1,136 @@
+
 #include <stdio.h>
-#include <stdbool.h>
 
 #include "renderer.h"
 #include "config.h"
+#include "direction.h"
+
+typedef struct {
+    bool connected;
+    Direction direction;
+} SegmentConnection;
+
+static const char *get_segment_character(
+    SegmentConnection a,
+    SegmentConnection b) {
+    if (!a.connected) {
+        SegmentConnection temp = a;
+        a = b;
+        b = temp;
+    }
+
+    // No connections
+    if (!a.connected) {
+        return "#";
+    }
+
+    // Single connection: head or tail
+    if (!b.connected) {
+        switch (a.direction) {
+            case DIRECTION_UP:    return "╵";
+            case DIRECTION_DOWN:  return "╷";
+            case DIRECTION_LEFT:  return "╴";
+            case DIRECTION_RIGHT: return "╶";
+        }
+    }
+
+    // Straight segments
+    if ((a.direction == DIRECTION_UP && b.direction == DIRECTION_DOWN) ||
+        (a.direction == DIRECTION_DOWN && b.direction == DIRECTION_UP)) {
+        return "│";
+    }
+
+    if ((a.direction == DIRECTION_LEFT && b.direction == DIRECTION_RIGHT) ||
+        (a.direction == DIRECTION_RIGHT && b.direction == DIRECTION_LEFT)) {
+        return "─";
+    }
+
+    // Corners
+    if ((a.direction == DIRECTION_UP && b.direction == DIRECTION_RIGHT) ||
+        (a.direction == DIRECTION_RIGHT && b.direction == DIRECTION_UP)) {
+        return "└";
+    }
+
+    if ((a.direction == DIRECTION_UP && b.direction == DIRECTION_LEFT) ||
+        (a.direction == DIRECTION_LEFT && b.direction == DIRECTION_UP)) {
+        return "┘";
+    }
+
+    if ((a.direction == DIRECTION_DOWN && b.direction == DIRECTION_RIGHT) ||
+        (a.direction == DIRECTION_RIGHT && b.direction == DIRECTION_DOWN)) {
+        return "┌";
+    }
+
+    if ((a.direction == DIRECTION_DOWN && b.direction == DIRECTION_LEFT) ||
+        (a.direction == DIRECTION_LEFT && b.direction == DIRECTION_DOWN)) {
+        return "┐";
+    }
+
+    return "#";
+}
+
+static SegmentConnection get_connection_between(
+    Position from,
+    Position to) {
+    if (to.x > from.x) {
+        return (SegmentConnection){ true, DIRECTION_RIGHT };
+    }
+
+    if (to.x < from.x) {
+        return (SegmentConnection){ true, DIRECTION_LEFT };
+    }
+
+    if (to.y > from.y) {
+        return (SegmentConnection){ true, DIRECTION_DOWN };
+    }
+
+    if (to.y < from.y) {
+        return (SegmentConnection){ true, DIRECTION_UP };
+    }
+
+    return (SegmentConnection){0};
+}
+
+static const char *get_snake_segment_character(
+    const Snake *snake,
+    int index) {
+    if (index == 0) {
+        switch (snake->direction) {
+            case DIRECTION_UP:    return "▲";
+            case DIRECTION_DOWN:  return "▼";
+            case DIRECTION_LEFT:  return "◀";
+            case DIRECTION_RIGHT: return "▶";
+        }
+    }
+    
+    Position current = snake->segments[index].position;
+
+    SegmentConnection a = {0};
+    SegmentConnection b = {0};
+
+    // Connection to previous segment
+    if (index > 0) {
+        a = get_connection_between(current, snake->segments[index - 1].position);
+    }
+
+    // Connection to next segment
+    if (index < snake->length - 1) {
+        b = get_connection_between(current, snake->segments[index + 1].position);
+    }
+
+    return get_segment_character(a, b);
+}
 
 void renderer_render(const Game *game) {
-    // Move cursor to top-left corner of terminal
     printf("\033[H");
 
     for (int y = 0; y < GRID_HEIGHT; y++) {
         for (int x = 0; x < GRID_WIDTH; x++) {
-            // TODO: This should be within snake.h as a function
-            bool is_snake_part = false;
-            for (int i = 0; i < game->snake.length; i++) {
-                if (game->snake.segments[i].position.x == x && game->snake.segments[i].position.y == y) {
-                    is_snake_part = true;
-                    break;
-                }
-            }
+            Position position = { x, y };
+            int snake_index = snake_get_segment_index(&game->snake, position);
 
-            if (is_snake_part) {
-                // TODO: Print direction based on linkage
-                printf("#");
+            if (snake_index != -1) {
+                printf("%s", get_snake_segment_character(&game->snake, snake_index));
             } else if (game->food.position.x == x && game->food.position.y == y) {
                 printf("o");
             } else if (x == 0 || x == GRID_WIDTH - 1 || y == 0 || y == GRID_HEIGHT - 1) {
@@ -30,10 +139,10 @@ void renderer_render(const Game *game) {
                 printf(" ");
             }
         }
+
         printf("\r\n");
     }
 
-    // Flush the output to ensure it appears immediately
     fflush(stdout);
 }
 

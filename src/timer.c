@@ -1,8 +1,8 @@
 #include <time.h>
 
 #include "timer.h"
+#include "config.h"
 
-#define TARGET_FPS 2
 #define FRAME_NS (1000000000L / TARGET_FPS)
 
 static struct timespec frame_start;
