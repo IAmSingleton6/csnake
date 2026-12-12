@@ -1,0 +1,9 @@
+#ifndef CONFIG_H
+#define CONFIG_H
+
+#define GRID_WIDTH  30
+#define GRID_HEIGHT 15
+#define INITIAL_SNAKE_LENGTH 3
+#define MAX_SNAKE_LENGTH (GRID_WIDTH * GRID_HEIGHT)
+
+#endif

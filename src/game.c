@@ -1,0 +1,10 @@
+#include "game.h"
+
+void game_init(Game *game) {
+    snake_init(&game->snake);
+    food_init(&game->food);
+}
+
+void game_process(Game *game) {
+    // Process game logic per frame
+}
