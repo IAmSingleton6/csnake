@@ -3,6 +3,7 @@
 
 #include "snake.h"
 #include "food.h"
+#include "input.h"
 
 typedef struct {
     Snake snake;
@@ -10,6 +11,6 @@ typedef struct {
 } Game;
 
 void game_init(Game *game);
-void game_process(Game *game);
+void game_process(Game *game, InputState *input);
 
 #endif

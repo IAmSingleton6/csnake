@@ -6,21 +6,25 @@
 #include "game.h"
 #include "renderer.h"
 #include "logger.h"
+#include "input.h"
 
 int main(void) {
     srand((unsigned int)time(NULL));
     logger_init();
+    timer_init();
+    input_init();
+    atexit(input_cleanup);
 
     renderer_init();
     atexit(renderer_cleanup);
-    timer_init();
 
     Game game;
     game_init(&game);
 
     while (true) {
+        InputState input = input_process();
         renderer_render(&game);
-        game_process(&game);
+        game_process(&game, &input);
         timer_end_frame();
     }
 
