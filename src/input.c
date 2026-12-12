@@ -37,19 +37,19 @@ InputState input_process(void)
     while (read(STDIN_FILENO, &key, 1) == 1) {
         switch (key) {
             case 'w':
-                input.direction = DIRECTION_UP;
+                input.direction = INPUT_DIRECTION_UP;
                 break;
 
             case 's':
-                input.direction = DIRECTION_DOWN;
+                input.direction = INPUT_DIRECTION_DOWN;
                 break;
 
             case 'a':
-                input.direction = DIRECTION_LEFT;
+                input.direction = INPUT_DIRECTION_LEFT;
                 break;
 
             case 'd':
-                input.direction = DIRECTION_RIGHT;
+                input.direction = INPUT_DIRECTION_RIGHT;
                 break;
         }
     }

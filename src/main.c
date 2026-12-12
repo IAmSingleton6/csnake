@@ -18,13 +18,13 @@ int main(void) {
     renderer_init();
     atexit(renderer_cleanup);
 
-    Game game;
+    Game game = {0};
     game_init(&game);
 
     while (true) {
         InputState input = input_process();
-        renderer_render(&game);
         game_process(&game, &input);
+        renderer_render(&game);
         timer_end_frame();
     }
 

@@ -11,6 +11,6 @@ typedef struct {
 } Game;
 
 void game_init(Game *game);
-void game_process(Game *game, InputState *input);
+void game_process(Game *game, const InputState *input);
 
 #endif

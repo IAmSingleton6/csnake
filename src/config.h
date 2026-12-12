@@ -1,9 +1,12 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
+#include "types.h"
+
 #define GRID_WIDTH  30
 #define GRID_HEIGHT 15
 #define INITIAL_SNAKE_LENGTH 3
+#define INITIAL_SNAKE_DIRECTION DIRECTION_RIGHT
 #define MAX_SNAKE_LENGTH (GRID_WIDTH * GRID_HEIGHT)
 
 #endif

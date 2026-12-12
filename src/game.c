@@ -5,6 +5,6 @@ void game_init(Game *game) {
     food_init(&game->food, &game->snake);
 }
 
-void game_process(Game *game, InputState *input) {
-    // Process game logic per frame
+void game_process(Game *game, const InputState *input) {
+    snake_process(&game->snake, input->direction, false);
 }

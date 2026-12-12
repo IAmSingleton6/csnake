@@ -6,6 +6,7 @@
 static Position available[GRID_WIDTH * GRID_HEIGHT];
 
 void food_init(Food *food, const Snake *snake) {
+    *food = (Food) {0};
     food_place_random(food, snake);
 }
 
