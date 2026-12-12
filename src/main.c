@@ -1,12 +1,15 @@
 #include <stdbool.h>
 #include <stdlib.h>
+#include <time.h>
 
 #include "timer.h"
 #include "game.h"
 #include "renderer.h"
+#include "logger.h"
 
 int main(void) {
-    bool running = true;
+    srand((unsigned int)time(NULL));
+    logger_init();
 
     renderer_init();
     atexit(renderer_cleanup);
@@ -15,7 +18,7 @@ int main(void) {
     Game game;
     game_init(&game);
 
-    while (running) {
+    while (true) {
         renderer_render(&game);
         game_process(&game);
         timer_end_frame();
