@@ -16,7 +16,7 @@ void food_place_random(Food *food, const Snake *snake) {
     for (int y = 1; y < GRID_HEIGHT - 1; y++) {
         for (int x = 1; x < GRID_WIDTH - 1; x++) {
             Position pos = { x, y };
-            if (!snake_check_collision(snake, pos)) {
+            if (!snake_occupies_position(snake, pos)) {
                 available[available_count++] = pos;
             }
         }

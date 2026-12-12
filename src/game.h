@@ -5,9 +5,21 @@
 #include "food.h"
 #include "input.h"
 
+typedef enum {
+    GAME_COLLISION_NONE,
+    GAME_COLLISION_WALL,
+    GAME_COLLISION_SELF
+} GameCollisionType;
+
+typedef enum {
+    GAME_RUNNING,
+    GAME_OVER
+} GameState;
+
 typedef struct {
     Snake snake;
     Food food;
+    GameState state;
 } Game;
 
 void game_init(Game *game);

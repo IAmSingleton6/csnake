@@ -110,12 +110,26 @@ void snake_move(Snake *snake, SnakeMovement movement, bool grow) {
     }
 }
 
-bool snake_check_collision(const Snake *snake, Position position) {
+bool snake_occupies_position(const Snake *snake, Position position) {
     for (int i = 0; i < snake->length; i++) {
         if (snake->segments[i].position.x == position.x &&
             snake->segments[i].position.y == position.y) {
             return true;
         }
     }
+    return false;
+}
+
+bool snake_would_collide_with_self(const Snake *snake, Position position, bool grow) {
+    int segments_to_check = grow
+        ? snake->length
+        : snake->length - 1;
+
+    for (int i = 0; i < segments_to_check; i++) {
+        if (position_equal(snake->segments[i].position, position)) {
+            return true;
+        }
+    }
+
     return false;
 }

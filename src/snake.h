@@ -25,6 +25,7 @@ typedef struct {
 void snake_init(Snake *snake);
 void snake_move(Snake *snake, SnakeMovement movement, bool grow);
 SnakeMovement snake_get_next_movement(const Snake *snake, InputDirection input_direction);
-bool snake_check_collision(const Snake *snake, Position position);
+bool snake_would_collide_with_self(const Snake *snake, Position position, bool grow);
+bool snake_occupies_position(const Snake *snake, Position position);
 
 #endif
