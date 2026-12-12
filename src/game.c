@@ -68,6 +68,8 @@ void game_process(Game *game, const InputState *input) {
     snake_move(&game->snake, movement, grow);
 
     if (grow) {
+        logger_info("Snake ate food at position (%d, %d).", game->food.position.x, game->food.position.y);
+        game -> score++;
         food_place_random(&game->food, &game->snake);
     }
 }

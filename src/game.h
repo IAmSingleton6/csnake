@@ -20,6 +20,7 @@ typedef struct {
     Snake snake;
     Food food;
     GameState state;
+    int score;
 } Game;
 
 void game_init(Game *game);

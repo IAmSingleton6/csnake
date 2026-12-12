@@ -102,7 +102,7 @@ static const char *get_snake_segment_character(
             case DIRECTION_RIGHT: return "▶";
         }
     }
-    
+
     Position current = snake->segments[index].position;
 
     SegmentConnection a = {0};
@@ -141,6 +141,13 @@ void renderer_render(const Game *game) {
         }
 
         printf("\r\n");
+    }
+
+    printf("Score: %d\r\n", game->score);
+    if (game->state == GAME_OVER) {
+        printf("Game Over! Press Ctrl+C to exit or space to restart.\r\n");
+    } else {
+        printf("Use WASD to control the snake. Press Ctrl+C to exit.\r\n");
     }
 
     fflush(stdout);
