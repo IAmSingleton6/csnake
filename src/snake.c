@@ -8,3 +8,13 @@ void snake_init(Snake *snake) {
         snake->segments[i].position.y = GRID_HEIGHT / 2;
     }
 }
+
+bool snake_check_collision(const Snake *snake, Position position) {
+    for (int i = 0; i < snake->length; i++) {
+        if (snake->segments[i].position.x == position.x &&
+            snake->segments[i].position.y == position.y) {
+            return true;
+        }
+    }
+    return false;
+}

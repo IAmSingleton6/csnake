@@ -1,4 +1,5 @@
 #include <time.h>
+
 #include "timer.h"
 
 #define TARGET_FPS 2
