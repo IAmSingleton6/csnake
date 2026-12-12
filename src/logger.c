@@ -17,6 +17,8 @@ static void logger_create_directory(void)
 
 void logger_init(void)
 {
+    logger_create_directory();
+    
     time_t now = time(NULL);
     struct tm *local_time = localtime(&now);
 
